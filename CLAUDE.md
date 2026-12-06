@@ -279,14 +279,24 @@ sudo systemctl restart megavox-setup   # Re-run Wi-Fi check
 
 ## Git Workflow
 
-```bash
-cd /home/beau/megavox2000
-git add -A
-git commit -m "description
+Commit and push from the PC clone only, never from a Pi (see "Units: identical
+code, git lives on the PC"):
 
-Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
+```bash
+cd /c/Github/megavox2000
+git add <changed files>
+git commit -m "description"
 git push origin main
 ```
 
-**Git user**: pinksok (pinksok@users.noreply.github.com)
-**Remote**: git@github.com:pinksok/megavox2000.git (SSH)
+Then pull and restart on each unit:
+
+```bash
+ssh mega 'cd ~/megavox2000 && git pull --ff-only && systemctl --user restart megavox2000'
+ssh mega2 'cd ~/megavox2000 && git pull --ff-only && systemctl --user restart megavox2000'
+```
+
+mega2 is often powered off; pull it when it is back on.
+
+**Remote (PC clone)**: git@github.com:pinksok/megavox2000.git (SSH). The Pis
+pull over HTTPS with no credentials.
